@@ -107,7 +107,25 @@ footer{background:#10152a;color:#8b91ab;text-align:center;font-size:13px;padding
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 @media(prefers-color-scheme:dark){:root{--bg:#12162b;--t:#eef0f8;--m:#a7adc6;--l:#2a3150}.card,.shot,.faq details,.trust,.gar{background:#1a2040}.pl{background:#1a2040}.pr{color:#fff}.disc{background:#0e1226}.btn.line{color:#fff;border-color:#fff}.seal{background:#10152a}}
-.tier{border-top:1px solid #8888;margin-top:16px;padding-top:16px;display:flex;flex-direction:column}.tier .tn{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g);margin-bottom:4px}.tier .pr{font-size:34px}.tier .ck{flex:none;margin:12px 0 0}.tier .btn{margin-top:14px}.btn.sec{background:transparent;color:var(--t);border:2px solid currentColor;box-shadow:none}.btn.sec:hover{background:var(--l);color:var(--t);transform:none}.tier.pro{flex:1}.tier.pro .ck{flex:1}.ck li.no{opacity:.6}</style></head><body>
+.tier{border-top:1px solid #8888;margin-top:16px;padding-top:16px;display:flex;flex-direction:column}.tier .tn{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g);margin-bottom:4px}.tier .pr{font-size:34px}.tier .ck{flex:none;margin:12px 0 0}.tier .btn{margin-top:14px}.btn.sec{background:transparent;color:var(--t);border:2px solid currentColor;box-shadow:none}.btn.sec:hover{background:var(--l);color:var(--t);transform:none}.tier.pro{flex:1}.tier.pro .ck{flex:1}.ck li.no{opacity:.6}
+/* Destaque Pro x Básico */
+.tier:not(.pro) .tn{color:var(--m)}
+.tier:not(.pro) .pr{font-size:28px}
+.tier:not(.pro) .ck li{font-size:13.5px;color:var(--m)}
+.tier:not(.pro) .ck li:before{background:transparent;border:1.5px solid var(--m);color:var(--m);width:19px;height:19px;font-size:11px}
+.tier.pro{background:linear-gradient(160deg,#2b3560,#19203a 70%);color:#eef0f8;border:2px solid var(--g);border-radius:16px;margin:22px -14px 0;padding:26px 18px 18px;position:relative;box-shadow:0 14px 34px #dead7633}
+.tier.pro .tn{position:absolute;top:-13px;left:18px;background:var(--g);color:var(--n);padding:5px 12px;border-radius:99px;font-size:11.5px;letter-spacing:.08em;margin:0}
+.tier.pro .tn:before{content:"★ "}
+.tier.pro .pr{color:var(--g)}
+.tier.pro .old{color:#a7adc6}
+.tier.pro .ck li{color:#eef0f8}
+.tier.pro .ck li:before{content:"+";background:var(--g);color:var(--n);font-size:15px}
+.tier.pro .ck li.hl{background:#dead7626;border:1px solid #dead7699;border-radius:10px;padding:10px 10px 10px 42px;margin:2px 0 8px;color:#fff}
+.tier.pro .ck li.hl:before{content:"★";left:10px;top:11px;font-size:12px}
+.tier.pro .ck li.inc{padding:8px 0 4px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--g);border-top:1px dashed #dead7666;margin-top:4px}
+.tier.pro .ck li.inc:before{display:none}
+@media(max-width:860px){.tier.pro{margin:22px -8px 0}}
+</style></head><body>
 
 <div class="bar">Acesso imediato após a confirmação do pagamento · Resultado em segundos, com relatório em PDF</div>
 
@@ -205,19 +223,19 @@ footer{background:#10152a;color:#8b91ab;text-align:center;font-size:13px;padding
  <div class="cmp">
   <div class="pl rv"><h3>Calculadora de Rescisão</h3><p class="d">Para conferir as verbas do fim do contrato.</p><div class="pp" data-pp="rescisao"></div>
    <div class="tier"><div class="tn">Básico</div><div class="pr" data-price="rescisao"></div><ul class="ck"><li>Todos os tipos de desligamento</li><li>INSS e IRRF 2026</li><li>Relatório em PDF</li><li class="no">Não inclui orientação individual</li></ul><a class="btn full sec" href="#" data-buy="rescisao">Comprar Básico</a></div>
-   <div class="tier pro"><div class="tn">Pro · completo</div><div class="pr" data-price="rescisao-pro"></div><ul class="ck"><li><b>Orientação individual de até 1 hora sobre o seu relatório</b></li><li>Tudo do Básico, mais:</li><li>Estabilidades: gestante, CIPA, acidente, pré-aposentadoria</li><li>Médias de horas extras, comissões e adicionais</li><li>Estimativa do seguro-desemprego</li><li>Conferência com o termo de rescisão e o prazo de pagamento</li></ul><a class="btn full" href="#" data-buy="rescisao-pro">Comprar Pro</a></div></div>
+   <div class="tier pro"><div class="tn">Pro · completo</div><div class="pr" data-price="rescisao-pro"></div><ul class="ck"><li class="hl"><b>Orientação individual de até 1 hora sobre o seu relatório</b></li><li class="inc">Tudo do Básico, mais:</li><li>Estabilidades: gestante, CIPA, acidente, pré-aposentadoria</li><li>Médias de horas extras, comissões e adicionais</li><li>Estimativa do seguro-desemprego</li><li>Conferência com o termo de rescisão e o prazo de pagamento</li></ul><a class="btn full" href="#" data-buy="rescisao-pro">Comprar Pro</a></div></div>
   <div class="pl best rv"><div class="rb"><svg class="ic st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg> MAIS VANTAJOSO</div><h3>Combo do trabalhador</h3><p class="d">Rescisão + Direitos pelo menor preço.</p><div class="pp" data-pp="combo"></div>
    <div class="tier"><div class="tn">Básico</div><div class="old" data-old="combo"></div><div class="pr" data-price="combo"></div><ul class="ck"><li>Calculadora de Rescisão Básico</li><li>Simulador de Direitos Básico</li><li>Relatórios em PDF</li><li class="no">Não inclui orientação individual</li></ul><a class="btn full sec" href="#" data-buy="combo">Comprar Básico</a></div>
-   <div class="tier pro"><div class="tn">Pro · completo</div><div class="old" data-old="combo-pro"></div><div class="pr" data-price="combo-pro"></div><ul class="ck"><li><b>Orientação individual de até 1 hora sobre o seu relatório</b></li><li>As duas ferramentas na versão Pro</li><li>Relatórios completos em PDF</li><li>Economia em relação à compra avulsa</li></ul><a class="btn full" href="#" data-buy="combo-pro">Comprar Pro</a></div></div>
+   <div class="tier pro"><div class="tn">Pro · completo</div><div class="old" data-old="combo-pro"></div><div class="pr" data-price="combo-pro"></div><ul class="ck"><li class="hl"><b>Orientação individual de até 1 hora sobre o seu relatório</b></li><li>As duas ferramentas na versão Pro</li><li>Relatórios completos em PDF</li><li>Economia em relação à compra avulsa</li></ul><a class="btn full" href="#" data-buy="combo-pro">Comprar Pro</a></div></div>
   <div class="pl rv"><h3>Simulador de Direitos</h3><p class="d">Para entender o que se aplica ao seu cargo.</p><div class="pp" data-pp="direitos"></div>
    <div class="tier"><div class="tn">Básico</div><div class="pr" data-price="direitos"></div><ul class="ck"><li>Mais de 60 cargos</li><li>Perguntas adaptativas</li><li>Relatório em PDF</li><li class="no">Não inclui orientação individual</li></ul><a class="btn full sec" href="#" data-buy="direitos">Comprar Básico</a></div>
-   <div class="tier pro"><div class="tn">Pro · completo</div><div class="pr" data-price="direitos-pro"></div><ul class="ck"><li><b>Orientação individual de até 1 hora sobre o seu relatório</b></li><li>Tudo do Básico, mais:</li><li>Adicional de hora extra da sua convenção coletiva</li><li>Sábado trabalhado na escala 5x2</li><li>Prazo para agir depois de sair da empresa</li><li>Lista de documentos para reunir</li></ul><a class="btn full" href="#" data-buy="direitos-pro">Comprar Pro</a></div></div>
+   <div class="tier pro"><div class="tn">Pro · completo</div><div class="pr" data-price="direitos-pro"></div><ul class="ck"><li class="hl"><b>Orientação individual de até 1 hora sobre o seu relatório</b></li><li class="inc">Tudo do Básico, mais:</li><li>Adicional de hora extra da sua convenção coletiva</li><li>Sábado trabalhado na escala 5x2</li><li>Prazo para agir depois de sair da empresa</li><li>Lista de documentos para reunir</li></ul><a class="btn full" href="#" data-buy="direitos-pro">Comprar Pro</a></div></div>
  </div>
  <h3 class="grp">Para empresas</h3>
  <div class="cmp one">
   <div class="pl rv"><h3>Análise de Riscos Trabalhistas</h3><p class="d">Para empresas que querem enxergar a exposição trabalhista.</p><div class="pp" data-pp="risco"></div>
    <div class="tier"><div class="tn">Básico</div><div class="pr" data-price="risco"></div><ul class="ck"><li>Índice de risco de 0 a 100%</li><li>Exposição estimada por funcionário</li><li>Relatório em PDF</li><li class="no">Não inclui orientação individual</li></ul><a class="btn full sec" href="#" data-buy="risco">Comprar Básico</a></div>
-   <div class="tier pro"><div class="tn">Pro · completo</div><div class="pr" data-price="risco-pro"></div><ul class="ck"><li><b>Orientação individual de até 1 hora sobre o seu relatório</b></li><li>Tudo do Básico, mais:</li><li>Plano de ação de 30, 60 e 90 dias</li><li>Comparação com o seu setor</li><li>Pontos de atenção do seu segmento</li><li>Exposição incluindo ex-empregados dos últimos 5 anos</li></ul><a class="btn full" href="#" data-buy="risco-pro">Comprar Pro</a></div></div>
+   <div class="tier pro"><div class="tn">Pro · completo</div><div class="pr" data-price="risco-pro"></div><ul class="ck"><li class="hl"><b>Orientação individual de até 1 hora sobre o seu relatório</b></li><li class="inc">Tudo do Básico, mais:</li><li>Plano de ação de 30, 60 e 90 dias</li><li>Comparação com o seu setor</li><li>Pontos de atenção do seu segmento</li><li>Exposição incluindo ex-empregados dos últimos 5 anos</li></ul><a class="btn full" href="#" data-buy="risco-pro">Comprar Pro</a></div></div>
  </div>
  <div class="pay"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Compra 100% segura com <span>Mercado Pago</span><span>Pix</span><span>Cartão de crédito</span></div>
 </div></section>
