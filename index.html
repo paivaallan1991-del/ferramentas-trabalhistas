@@ -444,6 +444,7 @@ var CFG={
  /* termos e privacidade */
  function openD(id){var d=document.getElementById(id);if(d.showModal)d.showModal();else d.setAttribute('open','')}
  $('[data-dlg]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();openD(a.dataset.dlg)})});
+ var hm={'#termos':'dlg-termos','#privacidade':'dlg-priv'};if(hm[location.hash])openD(hm[location.hash]);
  $('.lg').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d||e.target.hasAttribute('data-close'))d.close()})});
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
  $('.rv').forEach(function(e){io.observe(e)});
