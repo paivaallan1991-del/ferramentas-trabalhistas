@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ferramentas Trabalhistas Online</title>
-<meta name="claude:search" content="Prévia da página de vendas de três ferramentas trabalhistas online: calculadora de rescisão, simulador de direitos e análise de riscos para empresas. Mostra as ferramentas com exemplos, como funciona, preços em abas com planos Básico e Pro, garantia, perguntas frequentes, termos de uso e política de privacidade. Visual azul-marinho e dourado com ilustrações em traço dourado.">
+<meta name="claude:search" content="Página de vendas de três ferramentas trabalhistas online: calculadora de rescisão, simulador de direitos e análise de riscos para empresas. Mostra as ferramentas com exemplos, como funciona, preços escolhidos em dois passos com planos Básico e Pro, garantia, perguntas frequentes, termos e privacidade. Visual azul-marinho e dourado.">
 <meta name="description" content="Análise de Riscos Trabalhistas, Calculadora de Rescisão e Simulador de Direitos. Resultado na hora, com relatório em PDF.">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -166,7 +166,15 @@ svg.il .bg{fill:rgba(222,173,118,.16);stroke:none}svg.il .f{fill:rgba(222,173,11
 .prods{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:30px}
 .prods button{min-height:42px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:none;color:#e7e9f4;font:inherit;font-size:14.5px;cursor:pointer;transition:all .25s}
 .prods button em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--n);background:var(--g);border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:1px}
-.prods button[aria-pressed=true]{border-color:var(--g);color:var(--g);background:rgba(222,173,118,.1)}
+.prods button[aria-pressed=true]{border-color:var(--g);color:var(--n);background:var(--g);font-weight:600}
+.prods button[aria-pressed=true] em{background:var(--n);color:var(--g)}
+.prods button:not([aria-pressed=true]):hover{border-color:var(--g);color:var(--g)}
+.stl{display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;font-weight:600;font-size:15px;margin:0 auto 12px;text-align:center}
+.stl b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--g);color:var(--g);font-size:13px}
+.stl[hidden]{display:none}
+#stl2{margin-top:10px}
+.prods button:before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;border:1.5px solid currentColor;margin-right:9px;vertical-align:-2px;opacity:.7}
+.prods button[aria-pressed=true]:before{background:var(--n);border-color:var(--n);box-shadow:inset 0 0 0 3px var(--g);opacity:1}
 .prods[hidden]{display:none}
 .panel{max-width:860px;margin:0 auto;animation:fd .45s ease both}
 @keyframes fd{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -195,6 +203,7 @@ svg.il .bg{fill:rgba(222,173,118,.16);stroke:none}svg.il .f{fill:rgba(222,173,11
 .steps3{grid-template-columns:1fr;gap:26px}.duo{grid-template-columns:1fr}
 .pc{order:-1}
 .seg{width:100%}.seg button{flex:1;padding:0 10px;font-size:14px}
+.prods{flex-direction:column;align-items:stretch;gap:10px}.prods button{min-height:54px;text-align:left;padding:10px 16px;font-size:15px;border-radius:14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 0}.prods button em{white-space:nowrap;margin-left:auto}
 .tool .sil.big{width:56px;height:56px}
 .trust .w{grid-template-columns:1fr 1fr;gap:16px}.tr .sil{width:44px;height:44px}
 .gar{grid-template-columns:1fr}
@@ -284,17 +293,19 @@ svg.il .bg{fill:rgba(222,173,118,.16);stroke:none}svg.il .f{fill:rgba(222,173,11
  <div class="hd rv"><p class="kick">Preços</p><h2>Básico para conferir. Pro para ir a fundo.</h2>
  <p class="lead">Pagamento único, sem mensalidade. Acesso por 12 meses.</p></div>
 
+ <p class="stl"><b>1</b>Para quem é?</p>
  <div class="seg" role="tablist" aria-label="Público">
   <button role="tab" aria-selected="true" data-aud="trab">Para trabalhadores</button>
   <button role="tab" aria-selected="false" data-aud="emp">Para empresas</button>
  </div>
+ <p class="stl" id="stl2"><b>2</b>Escolha a ferramenta</p>
  <div class="prods" data-for="trab">
-  <button aria-pressed="true" data-p="rescisao">Rescisão</button>
-  <button aria-pressed="false" data-p="direitos">Direitos</button>
-  <button aria-pressed="false" data-p="combo">Combo: as duas <em>mais vantajoso</em></button>
+  <button aria-pressed="false" data-p="rescisao">Calculadora de Rescisão</button>
+  <button aria-pressed="false" data-p="direitos">Simulador de Direitos</button>
+  <button aria-pressed="true" data-p="combo">Combo: as duas ferramentas <em>mais vantajoso</em></button>
  </div>
 
- <div class="panel" data-panel="rescisao">
+ <div class="panel" data-panel="rescisao" hidden>
   <p class="pd"><b>Calculadora de Rescisão.</b> Para conferir as verbas do fim do contrato.</p>
   <div class="duo">
    <div class="bc"><div class="tn">Básico</div><div class="pr" data-price="rescisao"></div><div class="pp" data-pp="rescisao"></div><ul class="ck"><li>Todos os tipos de desligamento</li><li>INSS e IRRF 2026</li><li>Acesso por 12 meses</li><li>Relatório em PDF</li><li class="no">Não inclui orientação individual</li></ul><a class="btn full sec" href="#" data-buy="rescisao">Comprar Básico</a></div>
@@ -310,7 +321,7 @@ svg.il .bg{fill:rgba(222,173,118,.16);stroke:none}svg.il .f{fill:rgba(222,173,11
   </div>
  </div>
 
- <div class="panel" data-panel="combo" hidden>
+ <div class="panel" data-panel="combo">
   <p class="pd"><b>Combo do trabalhador.</b> Rescisão e Direitos juntos, pelo menor preço.</p>
   <div class="duo">
    <div class="bc"><div class="tn">Básico</div><div class="old" data-old="combo"></div><div class="pr" data-price="combo"></div><div class="pp" data-pp="combo"></div><ul class="ck"><li>Calculadora de Rescisão Básico</li><li>Simulador de Direitos Básico</li><li>Acesso por 12 meses</li><li>Relatórios em PDF</li><li class="no">Não inclui orientação individual</li></ul><a class="btn full sec" href="#" data-buy="combo">Comprar Básico</a></div>
@@ -430,11 +441,11 @@ var CFG={
  function link(id,v,fb){var a=$(id)[0];if(v){a.href=v}else{a.addEventListener('click',function(e){e.preventDefault();toast(fb)})}}
  link('#supp',CFG.suporte,'Canal de suporte em configuração.');
  /* abas de preços */
- var aud=$('.seg button'),pbtn=$('.prods button'),prods=$('.prods')[0],lastT='rescisao';
+ var aud=$('.seg button'),pbtn=$('.prods button'),prods=$('.prods')[0],lastT='combo';
  function show(p){
    var emp=(p==='risco');if(!emp)lastT=p;
    aud.forEach(function(b){b.setAttribute('aria-selected',String((b.dataset.aud==='emp')===emp))});
-   prods.hidden=emp;
+   prods.hidden=emp;var l2=document.getElementById("stl2");if(l2)l2.hidden=emp;
    pbtn.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.p===p))});
    $('.panel').forEach(function(x){x.hidden=x.dataset.panel!==p});
  }
