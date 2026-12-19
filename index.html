@@ -243,7 +243,7 @@ svg.il .bg{fill:rgba(222,173,118,.16);stroke:none}svg.il .f{fill:rgba(222,173,11
 @media(max-width:480px){.tp .mk small{display:none}.tp .w{padding-top:10px;padding-bottom:10px}html{scroll-padding-top:60px}}
 .swp{text-align:center!important;color:#c9cde0;font-size:14px;margin:0 auto 18px}.swp b{color:#fff}.swp a{color:var(--g);font-weight:600;margin-left:6px}
 .tmq{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:6px;font-size:13px;color:var(--g)}.tmq svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-</style><style id="rolagem-css">
+.old{text-decoration:none!important}.old s{text-decoration:line-through;text-decoration-color:#c0392b;text-decoration-thickness:2px;margin-right:4px}.old .lanc{display:inline-block;background:#c0392b;color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin:0 8px 4px 0;text-decoration:none}.lanc-nota{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:#c0392b;background:#fdecea;padding:5px 14px;border-radius:999px}</style><style id="rolagem-css">
 #rolagem{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));z-index:55;transform:translate(-50%,12px);display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;border:0;background:none;cursor:pointer;color:#dead76;font-family:inherit;font-size:11px;font-weight:700;line-height:1;opacity:0;pointer-events:none;transition:opacity .45s ease,transform .45s ease}
 #rolagem.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #rolagem .rl-c{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#dead76;color:#141a34;box-shadow:0 8px 22px rgba(0,0,0,.35),0 0 0 4px rgba(222,173,118,.22)}
@@ -322,7 +322,7 @@ svg.il .bg{fill:rgba(222,173,118,.16);stroke:none}svg.il .f{fill:rgba(222,173,11
 
 <section class="dark" id="planos"><div class="w">
  <div class="hd rv"><p class="kick">Preços</p><h2>Plano Básico para conferir. Plano Pro para ir a fundo.</h2>
- <p class="lead">Pagamento único, sem mensalidade. Acesso por 12 meses.</p></div>
+ <p class="lead">Pagamento único, sem mensalidade. Acesso por 12 meses.</p><p class="lanc-nota">Preços de lançamento por tempo limitado. Depois, passa a valer o preço riscado.</p></div>
 
  <p class="stl"><b>1</b>Para quem é?</p>
  <div class="seg" role="tablist" aria-label="Público">
@@ -438,14 +438,15 @@ var CFG={
   suporte:"https://wa.me/5524999120047",                 // e-mail ou link de suporte (ex.: mailto:suporte@seudominio.com.br)
   privacidade:"",             // link da política de privacidade
   produtos:{   // preços que aparecem na página (o preço cobrado de verdade fica no servidor)
-    "rescisao":    {preco:"9,90",  de:"",      parcela:"Pagamento único via Pix ou cartão", checkout:"https://pagamento.allanoliveiraadv.com.br/comprar/rescisao"},
-    "rescisao-pro":{preco:"29,90", de:"",      parcela:"", checkout:"https://pagamento.allanoliveiraadv.com.br/comprar/rescisao-pro"},
-    "direitos":    {preco:"9,90",  de:"",      parcela:"Pagamento único via Pix ou cartão", checkout:"https://pagamento.allanoliveiraadv.com.br/comprar/direitos"},
-    "direitos-pro":{preco:"29,90", de:"",      parcela:"", checkout:"https://pagamento.allanoliveiraadv.com.br/comprar/direitos-pro"},
-    "combo":       {preco:"15,90", de:"19,80", parcela:"Pagamento único via Pix ou cartão", checkout:"https://pagamento.allanoliveiraadv.com.br/comprar/combo"},
-    "combo-pro":   {preco:"49,90", de:"59,80", parcela:"", checkout:"https://pagamento.allanoliveiraadv.com.br/comprar/combo-pro"},
-    "risco":       {preco:"19,90", de:"",      parcela:"Pagamento único via Pix ou cartão", checkout:"https://pagamento.allanoliveiraadv.com.br/comprar/risco"},
-    "risco-pro":   {preco:"49,90", de:"",      parcela:"", checkout:"https://pagamento.allanoliveiraadv.com.br/comprar/risco-pro"}
+    // "de" = preço cheio, que passa a valer depois do lançamento (aparece riscado)
+    "rescisao":    {preco:"9,90",  de:"19,90",      parcela:"Pagamento único via Pix ou cartão", checkout:"https://pagamento.allanoliveiraadv.com.br/comprar/rescisao"},
+    "rescisao-pro":{preco:"29,90", de:"49,90",      parcela:"", checkout:"https://pagamento.allanoliveiraadv.com.br/comprar/rescisao-pro"},
+    "direitos":    {preco:"9,90",  de:"19,90",      parcela:"Pagamento único via Pix ou cartão", checkout:"https://pagamento.allanoliveiraadv.com.br/comprar/direitos"},
+    "direitos-pro":{preco:"29,90", de:"49,90",      parcela:"", checkout:"https://pagamento.allanoliveiraadv.com.br/comprar/direitos-pro"},
+    "combo":       {preco:"15,90", de:"29,90", parcela:"Pagamento único via Pix ou cartão", checkout:"https://pagamento.allanoliveiraadv.com.br/comprar/combo"},
+    "combo-pro":   {preco:"49,90", de:"89,90", parcela:"", checkout:"https://pagamento.allanoliveiraadv.com.br/comprar/combo-pro"},
+    "risco":       {preco:"19,90", de:"39,90",      parcela:"Pagamento único via Pix ou cartão", checkout:"https://pagamento.allanoliveiraadv.com.br/comprar/risco"},
+    "risco-pro":   {preco:"49,90", de:"89,90",      parcela:"", checkout:"https://pagamento.allanoliveiraadv.com.br/comprar/risco-pro"}
   }
 };
 /* ============================================================ */
@@ -453,9 +454,9 @@ var CFG={
  var $=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
  $('#brand').textContent=CFG.marca;$('#brand2').textContent=CFG.marca;$('#yr').textContent=new Date().getFullYear();
  var P=CFG.produtos;
- $('[data-price]').forEach(function(e){var p=P[e.dataset.price];e.innerHTML='<small>R$</small>'+p.preco});
+ $('[data-price]').forEach(function(e){var k=e.dataset.price,p=P[k];e.innerHTML='<small>R$</small>'+p.preco;var o=e.previousElementSibling;if(p.de&&!(o&&o.hasAttribute('data-old'))){var d=document.createElement('div');d.className='old';d.setAttribute('data-old',k);e.parentNode.insertBefore(d,e)}});
  $('[data-pp]').forEach(function(e){e.textContent=P[e.dataset.pp].parcela});
- $('[data-old]').forEach(function(e){var d=P[e.dataset.old].de;e.textContent=d?'de R$ '+d+' por':''});
+ $('[data-old]').forEach(function(e){var d=P[e.dataset.old].de;e.innerHTML=d?'<span class="lanc">Preço de lançamento</span><s>R$ '+d+'</s> por':''});
  $('#stp').textContent='R$ '+P.rescisao.preco;
  function toast(m){var t=$('#ts')[0];t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('on')},3600)}
  $('[data-buy]').forEach(function(a){a.addEventListener('click',function(ev){
