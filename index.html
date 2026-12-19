@@ -34,7 +34,7 @@ h1 em{font-style:normal;color:var(--g)}
 .trust{background:#fff;border-bottom:1px solid var(--l)}
 .trust .w{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-top:22px;padding-bottom:22px}
 .tr{display:flex;gap:12px;align-items:center;font-size:13.5px;line-height:1.35}.tr i{flex:none;width:46px;height:46px;border-radius:50%;background:var(--n);display:grid;place-items:center}.tr i .ic{width:22px;height:22px}.tr b{display:block}
-section{padding:72px 0}
+section{padding:56px 0}
 .k{color:var(--g2);font-weight:600;letter-spacing:.2em;font-size:12px;text-transform:uppercase;margin-bottom:10px;text-align:center}
 h2{font-size:clamp(25px,3.4vw,36px);line-height:1.2;text-align:center;font-weight:700;max-width:760px;margin:0 auto 14px}
 .lead{max-width:700px;margin:0 auto 44px;color:var(--m);text-align:center}
@@ -102,7 +102,7 @@ footer{background:#10152a;color:#8b91ab;text-align:center;font-size:13px;padding
 .hero .w,.tool{grid-template-columns:1fr;gap:32px}.tool.rev .tx{order:0}
 .shots{height:auto;display:block}.shots img{position:static;width:100%;transform:none!important;margin-bottom:-60px}.shots .b,.shots .c{display:none}.shots .a{margin:0}
 .trust .w{grid-template-columns:1fr 1fr}.grid3,.cmp{grid-template-columns:1fr}.pl.best{transform:none;order:-1}
-.gar{grid-template-columns:1fr;text-align:center;justify-items:center}.sticky{display:flex}section{padding:52px 0}.hero{padding:44px 0 56px}
+.gar{grid-template-columns:1fr;text-align:center;justify-items:center}.sticky{display:flex}section{padding:40px 0}.hero{padding:44px 0 56px}
 .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
@@ -243,7 +243,20 @@ svg.il .bg{fill:rgba(222,173,118,.16);stroke:none}svg.il .f{fill:rgba(222,173,11
 @media(max-width:480px){.tp .mk small{display:none}.tp .w{padding-top:10px;padding-bottom:10px}html{scroll-padding-top:60px}}
 .swp{text-align:center!important;color:#c9cde0;font-size:14px;margin:0 auto 18px}.swp b{color:#fff}.swp a{color:var(--g);font-weight:600;margin-left:6px}
 .tmq{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:6px;font-size:13px;color:var(--g)}.tmq svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-</style></head><body>
+</style><style id="rolagem-css">
+#rolagem{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:55;transform:translate(-50%,0);display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;border:0;background:none;cursor:pointer;color:#e7c08f;font-family:inherit;font-size:11px;font-weight:600;line-height:1;letter-spacing:.18em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .5s ease,transform .5s ease}
+#rolagem.on{opacity:.9;pointer-events:auto}
+#rolagem.off{opacity:0;transform:translate(-50%,10px);pointer-events:none}
+#rolagem .rl-c{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(20,26,52,.82);border:1px solid rgba(222,173,118,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#rolagem svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#rolagem .rl-t{color:#c99459}
+@media(prefers-reduced-motion:no-preference){#rolagem.on .rl-c{animation:rlDesce 2.2s ease-in-out infinite}}
+@keyframes rlDesce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+#rolagem .rl-t{display:none}
+@media(min-width:1100px){#rolagem{left:24px;bottom:28px;transform:none;gap:10px}#rolagem.off{transform:translateY(10px)}#rolagem .rl-t{display:block;writing-mode:vertical-rl;transform:rotate(180deg);font-size:10px;letter-spacing:.3em}}
+@media print{#rolagem{display:none}}
+</style>
+</head><body>
 <nav class="tp" aria-label="Site do escritório"><div class="w"><a class="mk" href="https://allanoliveiraadv.com.br"><b>Allan Oliveira</b><small>Advocacia e Consultoria Jurídica</small></a><a class="vs" href="https://allanoliveiraadv.com.br"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Voltar ao site</span></a></div></nav>
 <header class="hero"><div class="w">
  <div class="rv">
@@ -495,4 +508,11 @@ var CFG={
  addEventListener('scroll',sc,{passive:true});sc();
 })();
 </script>
+<button id="rolagem" type="button" aria-label="Rolar para ver mais"><span class="rl-t">Role</span><span class="rl-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button>
+<script>(function(){var b=document.getElementById('rolagem');if(!b)return;var feito=false;
+function sai(){if(feito)return;feito=true;b.classList.add('off');setTimeout(function(){b.remove()},600);removeEventListener('scroll',ve)}
+function ve(){if(scrollY>40)sai()}
+b.addEventListener('click',function(){scrollBy({top:Math.round(innerHeight*.8),behavior:'smooth'});sai()});
+addEventListener('scroll',ve,{passive:true});
+setTimeout(function(){if(!feito&&scrollY<=40&&document.documentElement.scrollHeight>innerHeight*1.25)b.classList.add('on');else sai()},1400)})();</script>
 </body></html>
