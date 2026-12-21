@@ -266,6 +266,21 @@ svg.il .bg{fill:rgba(222,173,118,.16);stroke:none}svg.il .f{fill:rgba(222,173,11
 @media(max-width:980px){.gd-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.gd-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gd-top{height:140px}.gd-top img{width:98px}.gd-b{padding:12px}.gd-b h3{font-size:14px}.gd-b p{display:none}.gd-pr{flex-direction:column;align-items:stretch;gap:8px}.gd-btn{text-align:center}.gd-tabs{gap:6px}.gd-tabs button{font-size:13.5px;padding:10px 14px}}
 @media(prefers-color-scheme:dark){.gd-c{background:#1a2040}.gd-v{color:#fff}.gd-tabs button[aria-selected="true"]{background:var(--g);border-color:var(--g);color:var(--n)}}
+</style><style id="selecao-css">
+/* Efeito de seleção ao passar o cursor nos guias, ferramentas e planos */
+.gd-c,.bc,.pc{position:relative;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.gd-c:after,.bc:after,.pc:after{content:"";position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:50%;background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2319203a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat;opacity:0;transform:scale(.4);transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1);z-index:3;pointer-events:none}
+.gd-top img{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.tool .shot{will-change:transform}
+@media(hover:hover){
+ .gd-c:hover,.bc:hover,.pc:hover{transform:translateY(-6px);border-color:var(--g);box-shadow:0 0 0 2px var(--g),0 20px 44px rgba(222,173,118,.22)}
+ .gd-c:hover:after,.bc:hover:after,.pc:hover:after{opacity:1;transform:none}
+ .gd-c:hover .gd-top img{transform:translateY(-8px) scale(1.04)}
+ .gd-c:hover .gd-btn{background:#ebbe86}
+ .tool:hover .shot{transform:translateY(-8px);box-shadow:0 0 0 2px var(--g),0 28px 64px rgba(222,173,118,.25)}
+}
+.gd-c:focus-within,.bc:focus-within,.pc:focus-within{border-color:var(--g);box-shadow:0 0 0 2px var(--g)}
+@media(prefers-reduced-motion:reduce){.gd-c,.bc,.pc,.gd-top img,.tool .shot{transition:none}.gd-c:hover,.bc:hover,.pc:hover,.tool:hover .shot,.gd-c:hover .gd-top img{transform:none}}
 </style><style id="rolagem-css">
 #rolagem{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));z-index:55;transform:translate(-50%,12px);display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;border:0;background:none;cursor:pointer;color:#dead76;font-family:inherit;font-size:11px;font-weight:700;line-height:1;opacity:0;pointer-events:none;transition:opacity .45s ease,transform .45s ease}
 #rolagem.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
