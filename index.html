@@ -142,7 +142,7 @@ h1,h2,h3{font-family:var(--pf);font-weight:400;letter-spacing:-.035em;line-heigh
  <p>Esta página trata exclusivamente de produtos digitais de tecnologia e não oferece serviços advocatícios.</p>
 </div></div>
 <footer><div class="w"><span>© <span id="yr"></span> <span id="brand2">Ferramentas Trabalhistas Online</span></span><a href="#" data-dlg="dlg-termos">Termos de uso</a><a href="#" data-dlg="dlg-priv">Política de privacidade</a><a href="#" id="supp" target="_blank" rel="noopener">Suporte (WhatsApp)</a></div></footer>
-<div class="sticky" id="stk"><div><span id="stn"></span><b id="stp"></b></div><a class="btn" href="#planos">Ver planos</a></div>
+<div class="sticky" id="stk"><div>A partir de<b id="stp"></b></div><a class="btn" href="#planos">Ver planos</a></div>
 <div class="toast" id="ts" role="status"></div>
 <dialog class="lg" id="dlg-rel" aria-labelledby="t-rel"><button class="x" data-close aria-label="Fechar">×</button><h3 id="t-rel"></h3><p>Exemplo com dados fictícios. O relatório também sai em PDF.</p><img alt="Relatório de exemplo"></dialog>
 <dialog class="lg" id="dlg-termos" aria-labelledby="t-termos">
@@ -221,12 +221,14 @@ var CFG={
    prods.hidden=emp;
    pbtn.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.p===p))});
    $('.panel').forEach(function(x){x.hidden=x.dataset.panel!==p});
-   cur=p;barra();
+   barra();
  }
  /* plano selecionado: a página sempre abre no Pro */
- var cur='combo',plan='pro',NM={rescisao:'Rescisão',direitos:'Direitos',combo:'As duas juntas',risco:'Análise de Riscos'};
- function barra(){var pr=plan==='pro';$('#stn')[0].textContent=NM[cur]+(pr?' · Pro':' · Básico');$('#stp')[0].textContent='R$ '+P[cur+(pr?'-pro':'')].preco}
- function plano(x){plan=x;$('.duo>[data-plan]').forEach(function(c){c.classList.toggle('sel',c.dataset.plan===x)});barra()}
+ /* a barra mostra sempre o menor preço do público */
+ function barra(){$('#stp')[0].textContent='R$ '+(document.body.dataset.aud==='emp'?P.risco:P.rescisao).preco}
+ function plano(x){$('.duo>[data-plan]').forEach(function(c){c.classList.toggle('sel',c.dataset.plan===x)})}
+ /* 'Ver planos' abre no plano mais completo: combo Pro (trabalhador) ou Análise de Riscos Pro (empresa) */
+ $('a.btn[href="#planos"]:not([data-go])').forEach(function(a){a.addEventListener('click',function(){show(document.body.dataset.aud==='emp'?'risco':'combo');plano('pro')})});
  $('.duo>[data-plan]').forEach(function(c){c.addEventListener('click',function(){plano(c.dataset.plan)})});
  pbtn.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.p)})});
  $('[data-go]').forEach(function(a){a.addEventListener('click',function(){show(a.dataset.go);plano(a.dataset.plano||'pro')})});
