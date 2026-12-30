@@ -84,7 +84,7 @@ h1,h2,h3{font-family:var(--pf);font-weight:400;letter-spacing:-.035em;line-heigh
 </div></section>
 <section class="dark" id="planos"><div class="w">
  <h2 class="rv">Básico para conferir. <span class="s">Pro</span> para ir a fundo.</h2>
- <p class="lead">Pagamento único, sem mensalidade. Acesso por 12 meses. Preços de lançamento por tempo limitado: depois, passa a valer o preço riscado.</p>
+ <p class="lead">Pagamento único, sem mensalidade. Acesso por 12 meses. Preços de lançamento: sobem aos poucos, conforme as vendas, até chegar ao preço riscado.</p>
  <div class="prods" role="group" aria-label="Escolha a ferramenta">
   <button aria-pressed="false" data-p="rescisao">Rescisão</button><button aria-pressed="false" data-p="direitos">Direitos</button><button aria-pressed="true" data-p="combo">As duas juntas</button>
  </div>
@@ -187,14 +187,14 @@ var CFG={
   suporte:"https://wa.me/5524999120047",                 // e-mail ou link de suporte (ex.: mailto:suporte@seudominio.com.br)
   privacidade:"",             // link da política de privacidade
   produtos:{   // preços que aparecem na página (o preço cobrado de verdade fica no servidor)
-    // "de" = preço cheio, que passa a valer depois do lançamento (aparece riscado)
-    "rescisao":    {preco:"9,90",  de:"29,90",      parcela:"Pagamento único via Pix ou cartão", checkout:"https://pagamento.allanoliveiraadv.com.br/comprar/rescisao"},
-    "rescisao-pro":{preco:"29,90", de:"59,90",      parcela:"", checkout:"https://pagamento.allanoliveiraadv.com.br/comprar/rescisao-pro"},
-    "direitos":    {preco:"9,90",  de:"29,90",      parcela:"Pagamento único via Pix ou cartão", checkout:"https://pagamento.allanoliveiraadv.com.br/comprar/direitos"},
-    "direitos-pro":{preco:"29,90", de:"59,90",      parcela:"", checkout:"https://pagamento.allanoliveiraadv.com.br/comprar/direitos-pro"},
-    "combo":       {preco:"15,90", de:"39,90", parcela:"Pagamento único via Pix ou cartão", checkout:"https://pagamento.allanoliveiraadv.com.br/comprar/combo"},
-    "combo-pro":   {preco:"49,90", de:"99,90", parcela:"", checkout:"https://pagamento.allanoliveiraadv.com.br/comprar/combo-pro"},
-    "risco":       {preco:"19,90", de:"49,90",      parcela:"Pagamento único via Pix ou cartão", checkout:"https://pagamento.allanoliveiraadv.com.br/comprar/risco"},
+    // "de" = último valor da tabela de preços do servidor (TABELA_PRECOS), que fica depois do lançamento (aparece riscado)
+    "rescisao":    {preco:"9,90",  de:"19,90",      parcela:"Pagamento único via Pix ou cartão", checkout:"https://pagamento.allanoliveiraadv.com.br/comprar/rescisao"},
+    "rescisao-pro":{preco:"29,90", de:"49,90",      parcela:"", checkout:"https://pagamento.allanoliveiraadv.com.br/comprar/rescisao-pro"},
+    "direitos":    {preco:"9,90",  de:"19,90",      parcela:"Pagamento único via Pix ou cartão", checkout:"https://pagamento.allanoliveiraadv.com.br/comprar/direitos"},
+    "direitos-pro":{preco:"29,90", de:"49,90",      parcela:"", checkout:"https://pagamento.allanoliveiraadv.com.br/comprar/direitos-pro"},
+    "combo":       {preco:"15,90", de:"29,90", parcela:"Pagamento único via Pix ou cartão", checkout:"https://pagamento.allanoliveiraadv.com.br/comprar/combo"},
+    "combo-pro":   {preco:"49,90", de:"79,90", parcela:"", checkout:"https://pagamento.allanoliveiraadv.com.br/comprar/combo-pro"},
+    "risco":       {preco:"19,90", de:"34,90",      parcela:"Pagamento único via Pix ou cartão", checkout:"https://pagamento.allanoliveiraadv.com.br/comprar/risco"},
     "risco-pro":   {preco:"49,90", de:"99,90",      parcela:"", checkout:"https://pagamento.allanoliveiraadv.com.br/comprar/risco-pro"}
   }
 };
@@ -239,7 +239,7 @@ var CFG={
  pbtn.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.p)})});
  /* o servidor diz o preço atual, que é o mesmo cobrado no pagamento; sem resposta, ficam os valores da página */
  function novos(d){
-   Object.keys(P).forEach(function(k){if(/^\d+,\d\d$/.test(d[k]))P[k].preco=d[k]});
+   Object.keys(P).forEach(function(k){if(/^\d+,\d\d$/.test(d[k]))P[k].preco=d[k];if(d.teto&&/^\d+,\d\d$/.test(d.teto[k]))P[k].de=d.teto[k]});
    $('[data-guia]').forEach(function(e){var v=d[e.dataset.guia];if(/^\d+,\d\d$/.test(v))e.innerHTML='<small>R$</small>'+v});
    var g=d['guia-rescisao'];if(/^\d+,\d\d$/.test(g))$('[data-pguia]').forEach(function(e){e.textContent=g});
    precos();barra();
