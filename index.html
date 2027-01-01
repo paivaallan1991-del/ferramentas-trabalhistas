@@ -128,7 +128,7 @@ h1,h2,h3{font-family:var(--pf);font-weight:400;letter-spacing:-.035em;line-heigh
 </div></section>
 <section class="fq" id="duvidas"><div class="w"><h2 class="rv">Antes de <span class="s">comprar</span></h2><div class="faq">
   <details><summary>Preciso entender de leis para usar?</summary><div class="an"><p>Não. As perguntas são em linguagem simples e cada resultado vem explicado. Você só precisa ter os dados básicos em mãos, como datas e salário.</p></div></details>
-  <details><summary>Como recebo o acesso depois de pagar?</summary><div class="an"><p>Assim que o pagamento é confirmado, o acesso aparece na tela e também chega no seu e-mail. Você pode pagar por Pix ou cartão de crédito à vista, e a confirmação costuma ser praticamente imediata.</p></div></details>
+  <details><summary>Como recebo o acesso depois de pagar?</summary><div class="an"><p>Assim que o pagamento é confirmado, o acesso aparece na tela e também chega no seu e-mail. Você pode pagar por Pix ou cartão de crédito à vista, e a confirmação costuma ser praticamente imediata. Já comprou? <a href="https://pagamento.allanoliveiraadv.com.br/entrar">Entre na sua conta</a> ou <a href="https://pagamento.allanoliveiraadv.com.br/reenviar">recupere o acesso</a>.</p></div></details>
   <details><summary>Os valores são exatos?</summary><div class="an"><p>São estimativas calculadas com as regras e tabelas vigentes em 2026 e com as informações que você fornece. Cada caso tem particularidades (convenção coletiva, provas, acordos), então os resultados servem como referência e não como garantia de valores.</p></div></details>
   <details><summary>As ferramentas substituem a análise de um profissional?</summary><div class="an"><p>Não. São ferramentas informativas, que ajudam você a se organizar e entender melhor sua situação. Para decisões importantes, vale conferir seu caso concreto com um profissional de confiança.</p></div></details>
   <details><summary>Posso usar quantas vezes quiser?</summary><div class="an"><p>Sim. Durante os 12 meses de acesso, você pode refazer os cálculos e simulações quantas vezes precisar e baixar novos relatórios.</p></div></details>
@@ -143,7 +143,7 @@ h1,h2,h3{font-family:var(--pf);font-weight:400;letter-spacing:-.035em;line-heigh
  <p><b>Aviso importante:</b> as ferramentas oferecem estimativas informativas, calculadas a partir das informações fornecidas pelo usuário e das regras e tabelas vigentes em 2026. Não constituem consultoria, parecer ou promessa de resultado, e os valores reais dependem de cada caso, de provas, de normas coletivas e de decisões judiciais ou acordos.</p>
  <p>Esta página trata exclusivamente de produtos digitais de tecnologia e não oferece serviços advocatícios.</p>
 </div></div>
-<footer><div class="w"><span>© <span id="yr"></span> <span id="brand2">Ferramentas Trabalhistas Online</span></span><a href="#" data-dlg="dlg-termos">Termos de uso</a><a href="#" data-dlg="dlg-priv">Política de privacidade</a><a href="#" id="supp" target="_blank" rel="noopener">Suporte (WhatsApp)</a></div></footer>
+<footer><div class="w"><span>© <span id="yr"></span> <span id="brand2">Ferramentas Trabalhistas Online</span></span><a href="#" data-dlg="dlg-termos">Termos de uso</a><a href="#" data-dlg="dlg-priv">Política de privacidade</a><a href="https://pagamento.allanoliveiraadv.com.br/entrar">Já comprei</a><a href="#" id="supp" target="_blank" rel="noopener">Suporte (WhatsApp)</a></div></footer>
 <div class="sticky" id="stk"><div>A partir de<b id="stp"></b></div><a class="btn" href="#planos">Ver planos</a></div>
 <div class="toast" id="ts" role="status"></div>
 <dialog class="lg" id="dlg-rel" aria-labelledby="t-rel"><button class="x" data-close aria-label="Fechar">×</button><h3 id="t-rel"></h3><p>Exemplo com dados fictícios. O relatório também sai em PDF.</p><img alt="Relatório de exemplo"></dialog>
@@ -293,8 +293,8 @@ addEventListener('pageshow',function(){sai();volta(1)});volta(1)}
  $('.lg').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d||e.target.hasAttribute('data-close'))d.close()})});
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
  $('.rv').forEach(function(e){io.observe(e)});
- var stk=$('#stk')[0],pl=$('#planos')[0],hero=$('.hero')[0];
- function sc(){var y=scrollY,h=hero.offsetHeight,r=pl.getBoundingClientRect();stk.classList.toggle('on',y>h&&!(r.top<innerHeight*0.6&&r.bottom>0))}
+ var stk=$('#stk')[0],pl=$('#planos')[0],hero=$('.hero')[0],gu=$('#guias')[0];
+ function sc(){var y=scrollY,h=hero.offsetHeight,r=pl.getBoundingClientRect(),g=gu.getBoundingClientRect();stk.classList.toggle('on',y>h&&!(r.top<innerHeight*0.6&&r.bottom>0)&&!(g.top<innerHeight*0.8&&g.bottom>innerHeight*0.3))}
  addEventListener('scroll',sc,{passive:true});sc();
 })();
 </script>
